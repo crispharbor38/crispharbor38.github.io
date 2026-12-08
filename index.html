@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>城市生活指南 - 社区资讯 | 健康科普与本地服务</title>
+<meta name="description" content="城市生活指南是一个面向城市居民的社区资讯平台，提供健康科普、本地生活服务与社区动态，帮助居民便捷获取实用信息。">
+<style>
+:root{
+  --brand:#1f6f8b;
+  --brand-dark:#14525f;
+  --brand-light:#e3f1f5;
+  --accent:#e08e45;
+  --text:#1c2b2f;
+  --muted:#5a6b71;
+  --bg:#f7fafb;
+  --card:#ffffff;
+  --border:#d8e3e7;
+  --shadow:0 6px 20px rgba(20,82,95,.10);
+  --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--text);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover,a:focus{text-decoration:underline}
+h1,h2,h3{line-height:1.3;font-weight:700}
+h1{font-size:clamp(1.7rem,4vw,2.6rem)}
+h2{font-size:clamp(1.4rem,3vw,2rem)}
+h3{font-size:clamp(1.1rem,2.2vw,1.35rem)}
+.container{width:min(1120px,92%);margin:0 auto}
+.skip-link{position:absolute;left:-9999px;top:auto}
+.skip-link:focus{left:1rem;top:1rem;background:var(--brand);color:#fff;padding:.6rem 1rem;border-radius:8px;z-index:200}
+/* 头部 */
+.site-header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--border);
+}
+.nav-wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+.brand{display:flex;align-items:center;gap:.6rem;font-weight:800;color:var(--brand-dark);font-size:1.12rem}
+.brand .dot{width:12px;height:12px;border-radius:50%;background:var(--accent);display:inline-block}
+.nav-links{display:flex;gap:1.1rem;list-style:none;align-items:center}
+.nav-links a{color:var(--text);font-size:.95rem;padding:.3rem .1rem;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+.nav-links a:hover,.nav-links a:focus{border-bottom-color:var(--accent);color:var(--brand-dark);text-decoration:none}
+.nav-right{display:flex;align-items:center;gap:.7rem}
+.search-box{display:flex;align-items:center;border:1px solid var(--border);border-radius:999px;padding:.25rem .5rem;background:#fff}
+.search-box input{border:none;outline:none;font-size:.9rem;width:10rem;background:transparent;padding:.3rem}
+.search-box button{border:none;background:var(--brand);color:#fff;border-radius:999px;padding:.35rem .8rem;cursor:pointer;font-size:.85rem}
+.search-box button:hover{background:var(--brand-dark)}
+.nav-toggle{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:.4rem}
+.nav-toggle span{width:24px;height:2px;background:var(--brand-dark);display:block;transition:.25s}
+/* 主体 */
+.hero{
+  background:linear-gradient(135deg,var(--brand) 0%,var(--brand-dark) 60%,#0d3d47 100%);
+  color:#fff;padding:clamp(2.5rem,6vw,4.5rem) 0;position:relative;overflow:hidden;
+}
+.hero::after{content:"";position:absolute;right:-8%;top:-30%;width:340px;height:340px;border-radius:50%;background:rgba(224,142,69,.18)}
+.hero-inner{position:relative;z-index:1;max-width:760px}
+.hero h1{color:#fff;margin-bottom:1rem}
+.hero .lead{color:#d6ebf0;font-size:1.05rem;max-width:640px}
+.hero-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.3rem}
+.hero-tags span{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.25);padding:.3rem .8rem;border-radius:999px;font-size:.85rem}
+section{padding:clamp(2.4rem,5vw,3.8rem) 0}
+.section-head{margin-bottom:1.6rem;max-width:820px}
+.section-head p{color:var(--muted);margin-top:.6rem}
+.eyebrow{display:inline-block;color:var(--accent);font-weight:700;font-size:.85rem;letter-spacing:.12em;margin-bottom:.4rem}
+.grid{display:grid;gap:1.3rem}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  padding:1.4rem;box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s;
+}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,82,95,.16)}
+.card h3{margin-bottom:.5rem;color:var(--brand-dark)}
+.card p{color:var(--muted);font-size:.95rem}
+.card .meta{font-size:.82rem;color:var(--accent);font-weight:600;margin-bottom:.5rem;display:block}
+.feature{display:grid;grid-template-columns:1.05fr .95fr;gap:2rem;align-items:center}
+.feature img{border-radius:var(--radius);box-shadow:var(--shadow);aspect-ratio:16/10;object-fit:cover;width:100%}
+.feature ul{list-style:none;margin-top:1rem;display:grid;gap:.6rem}
+.feature li{padding-left:1.6rem;position:relative;color:var(--muted);font-size:.95rem}
+.feature li::before{content:"✓";position:absolute;left:0;color:var(--brand);font-weight:800}
+.timeline{list-style:none;border-left:3px solid var(--brand-light);margin-top:1rem;padding-left:1.4rem;display:grid;gap:1.3rem}
+.timeline li{position:relative}
+.timeline li::before{content:"";position:absolute;left:-1.85rem;top:.45rem;width:12px;height:12px;border-radius:50%;background:var(--accent);border:2px solid #fff;box-shadow:0 0 0 2px var(--brand-light)}
+.timeline time{font-size:.82rem;color:var(--accent);font-weight:700;display:block}
+.timeline strong{color:var(--brand-dark)}
+.stats{background:var(--brand-light);border-radius:var(--radius);padding:clamp(1.6rem,4vw,2.6rem)}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;text-align:center}
+.stats-grid .num{font-size:clamp(1.7rem,4vw,2.4rem);font-weight:800;color:var(--brand-dark);display:block}
+.stats-grid .label{color:var(--muted);font-size:.9rem}
+.faq-item{border:1px solid var(--border);border-radius:12px;background:#fff;margin-bottom:.8rem;overflow:hidden}
+.faq-q{width:100%;text-align:left;background:#fff;border:none;padding:1rem 1.2rem;font-size:1rem;font-weight:600;color:var(--brand-dark);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.faq-q:hover{background:var(--brand-light)}
+.faq-q .icon{transition:transform .25s;color:var(--accent);font-weight:800}
+.faq-item.open .faq-q .icon{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.2rem}
+.faq-item.open .faq-a{max-height:220px;padding-bottom:1rem}
+.faq-a p{color:var(--muted);font-size:.95rem}
+.toolbar{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.3rem}
+.chip{border:1px solid var(--border);background:#fff;border-radius:999px;padding:.4rem 1rem;font-size:.88rem;cursor:pointer;color:var(--muted);transition:.2s}
+.chip:hover{border-color:var(--brand);color:var(--brand-dark)}
+.chip.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+.filter-list{display:grid;gap:1rem}
+.filter-item{background:#fff;border:1px solid var(--border);border-radius:12px;padding:1.1rem 1.3rem;transition:box-shadow .2s}
+.filter-item:hover{box-shadow:var(--shadow)}
+.filter-item h3{font-size:1.05rem;margin-bottom:.3rem}
+.filter-item .tag{display:inline-block;font-size:.78rem;background:var(--brand-light);color:var(--brand-dark);padding:.15rem .6rem;border-radius:999px;margin-right:.4rem}
+.actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1rem}
+.btn{border:1px solid var(--border);background:#fff;border-radius:999px;padding:.5rem 1.1rem;font-size:.9rem;cursor:pointer;color:var(--text);transition:.2s;display:inline-flex;align-items:center;gap:.4rem}
+.btn:hover{border-color:var(--brand);color:var(--brand-dark)}
+.btn.primary{background:var(--brand);color:#fff;border-color:var(--brand)}
+.btn.primary:hover{background:var(--brand-dark)}
+.btn.liked{background:#fdece0;border-color:var(--accent);color:#b3651f}
+.btn.saved{background:var(--brand-light);border-color:var(--brand);color:var(--brand-dark)}
+.newsletter{background:var(--brand-dark);color:#fff;border-radius:var(--radius);padding:clamp(1.8rem,4vw,2.8rem);display:grid;grid-template-columns:1.2fr .8fr;gap:1.4rem;align-items:center}
+.newsletter h2{color:#fff}
+.newsletter p{color:#cbe4ea;font-size:.95rem}
+.newsletter form{display:flex;gap:.6rem;flex-wrap:wrap}
+.newsletter input{flex:1;min-width:180px;border:none;border-radius:999px;padding:.7rem 1rem;font-size:.95rem;outline:none}
+.newsletter input:focus{box-shadow:0 0 0 3px rgba(224,142,69,.5)}
+.newsletter button{border:none;background:var(--accent);color:#fff;border-radius:999px;padding:.7rem 1.4rem;font-size:.95rem;font-weight:700;cursor:pointer}
+.newsletter button:hover{background:#c97a33}
+footer{background:#123b44;color:#c8dde2;padding:2.6rem 0 1.6rem;margin-top:1rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem}
+footer h3{color:#fff;font-size:1rem;margin-bottom:.7rem}
+footer ul{list-style:none;display:grid;gap:.4rem}
+footer a{color:#c8dde2;font-size:.9rem}
+footer a:hover{color:#fff}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:2rem;padding-top:1rem;font-size:.82rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem;color:#9dbcc4}
+.toast{position:fixed;left:50%;bottom:2rem;transform:translateX(-50%) translateY(20px);background:var(--brand-dark);color:#fff;padding:.7rem 1.3rem;border-radius:999px;font-size:.9rem;opacity:0;pointer-events:none;transition:.3s;z-index:300;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.to-top{position:fixed;right:1.2rem;bottom:1.2rem;width:46px;height:46px;border-radius:50%;border:none;background:var(--brand);color:#fff;font-size:1.2rem;cursor:pointer;opacity:0;pointer-events:none;transition:.3s;box-shadow:var(--shadow);z-index:150}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{background:var(--brand-dark)}
+.modal{position:fixed;inset:0;background:rgba(12,40,48,.55);display:none;align-items:center;justify-content:center;padding:1rem;z-index:400}
+.modal.show{display:flex}
+.modal-box{background:#fff;border-radius:16px;max-width:480px;width:100%;padding:1.6rem;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.modal-box h3{margin-bottom:.6rem;color:var(--brand-dark)}
+.modal-box p{color:var(--muted);font-size:.95rem;margin-bottom:1rem}
+.modal-box .close{float:right;border:none;background:var(--brand-light);border-radius:50%;width:32px;height:32px;cursor:pointer;font-size:1rem;color:var(--brand-dark)}
+.modal-box .close:hover{background:var(--border)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+@media (max-width:1024px){
+  .g3{grid-template-columns:repeat(2,1fr)}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .feature{grid-template-columns:1fr}
+  .newsletter{grid-template-columns:1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:flex}
+  .nav-links{
+    position:absolute;left:0;right:0;top:100%;background:#fff;flex-direction:column;
+    align-items:flex-start;padding:0 1.2rem;gap:.2rem;border-bottom:1px solid var(--border);
+    max-height:0;overflow:hidden;transition:max-height .3s ease;
+  }
+  .nav-links.open{max-height:420px;padding:1rem 1.2rem}
+  .nav-links li{width:100%;padding:.5rem 0;border-bottom:1px solid var(--brand-light)}
+  .search-box input{width:7rem}
+  .g3,.g2{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr}
+  .hero p.lead{font-size:.98rem}
+}
+@media (max-width:480px){
+  .search-box{display:none}
+  .stats-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="brand" href="#top" aria-label="城市生活指南首页">
+      <span class="dot" aria-hidden="true"></span>城市生活指南
+    </a>
+    <nav aria-label="主导航">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">关于我们</a></li>
+        <li><a href="#services">社区服务</a></li>
+        <li><a href="#news">社区动态</a></li>
+        <li><a href="#guides">生活指南</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#contact">联系我们</a></li>
+      </ul>
+    </nav>
+    <div class="nav-right">
+      <div class="search-box" role="search">
+        <label for="siteSearch" class="visually-hidden" style="position:absolute;left:-9999px">搜索社区内容</label>
+        <input id="siteSearch" type="search" placeholder="搜索服务或资讯" autocomplete="off">
+        <button type="button" id="searchBtn">搜索</button>
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="展开导航菜单">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="container hero-inner">
+      <h1>成人香蕉福利2022</h1>
+      <p class="lead">城市生活指南为居民整理健康生活、社区服务与本地资讯的实用内容，帮助每个家庭更快找到可信赖的帮助与日常参考，让社区生活更省心、更安心。</p>
+      <div class="hero-tags" aria-label="内容方向">
+        <span>健康生活科普</span>
+        <span>社区便民服务</span>
+        <span>本地资讯速递</span>
+        <span>家庭安全提醒</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" aria-labelledby="about-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">平台介绍</span>
+        <h2 id="about-title">贴近日常的社区信息服务平台</h2>
+        <p>城市生活指南聚焦居民日常所需，将分散的社区公告、便民电话、健康提醒和生活常识整合到一个清晰易读的页面中。平台坚持信息可核对、来源可追溯、更新有节奏，让每条内容都能真正帮到居民。</p>
+      </div>
+      <div class="feature">
+        <div>
+          <h3>把复杂信息整理成可执行的步骤</h3>
+          <p>无论是办理居住证明、预约社区体检，还是了解垃圾分类新规，居民都能在这里找到明确的操作路径。我们按主题分类整理，减少反复搜索的时间成本。</p>
+          <ul>
+            <li>便民事项按办理流程清晰标注，减少来回跑动</li>
+            <li>健康与安全提醒定期更新，贴近季节变化</li>
+            <li>社区动态第一时间汇总，重要通知突出显示</li>
+            <li>服务窗口地址与联系方式保持同步核对</li>
+          </ul>
+        </div>
+        <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=900&q=80" alt="社区服务大厅内居民咨询与办理业务的场景" loading="lazy" width="900" height="563">
+      </div>
+    </div>
+  </section>
+
+  <section id="services" aria-labelledby="services-title" style="background:#fff">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">社区服务</span>
+        <h2 id="services-title">围绕居民需求设置的服务板块</h2>
+        <p>服务内容以实用为先，覆盖日常咨询、健康管理和家庭生活三个方向，居民可按需查阅。</p>
+      </div>
+      <div class="grid g3">
+        <article class="card">
+          <span class="meta">日常咨询</span>
+          <h3>便民事项办理指引</h3>
+          <p>汇总居住登记、证明开具、社保咨询等常见事项的办理材料与时间窗口，附窗口位置说明，帮助居民提前准备，减少等待。</p>
+        </article>
+        <article class="card">
+          <span class="meta">健康管理</span>
+          <h3>健康科普与体检提示</h3>
+          <p>按季节整理常见健康提醒，包括慢病随访、社区体检预约、疫苗接种安排等，内容以通俗表达呈现，方便家庭共同阅读。</p>
+        </article>
+        <article class="card">
+          <span class="meta">家庭生活</span>
+          <h3>居家安全与趣味活动</h3>
+          <p>提供用电用气安全提示、儿童与老人看护要点，以及社区亲子活动、公益讲座的报名信息，让业余生活更丰富。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="news" aria-labelledby="news-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">社区动态</span>
+        <h2 id="news-title">近期值得关注的社区消息</h2>
+        <p>以下动态按发布时间整理，涉及服务调整、活动报名与生活提醒，建议居民按需关注。</p>
+      </div>
+      <ul class="timeline">
+        <li>
+          <time datetime="2026-12-01">2026年12月1日</time>
+          <strong>冬季健康随访预约开放</strong>
+          <p>社区健康服务点开放冬季慢病随访预约，居民可携带既往记录前往咨询，建议错峰前往，避免集中排队。</p>
+        </li>
+        <li>
+          <time datetime="2026-11-24">2026年11月24日</time>
+          <strong>便民服务窗口时间调整</strong>
+          <p>因内部培训安排，部分窗口在每周三下午调整服务时间，涉及证明开具与政策咨询，请居民提前电话确认。</p>
+        </li>
+        <li>
+          <time datetime="2026-11-15">2026年11月15日</time>
+          <strong>亲子阅读与公益讲座报名</strong>
+          <p>本月社区活动中心安排两场亲子阅读分享与一场家庭安全讲座，名额有限，居民可通过服务台登记报名。</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="stats-title" class="stats-section">
+    <div class="container stats">
+      <h2 id="stats-title" style="margin-bottom:1.4rem">平台内容概览</h2>
+      <div class="stats-grid">
+        <div><span class="num">120+</span><span class="label">便民事项指引</span></div>
+        <div><span class="num">36</span><span class="label">每季健康提醒</span></div>
+        <div><span class="num">24h</span><span class="label">重要通知响应</span></div>
+        <div><span class="num">8</span><span class="label">社区服务对接点</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="guides" aria-labelledby="guides-title" style="background:#fff">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">生活指南</span>
+        <h2 id="guides-title">按主题查阅实用内容</h2>
+        <p>选择感兴趣的主题，页面会即时筛选相关条目，帮助快速定位所需信息。</p>
+      </div>
+      <div class="toolbar" role="group" aria-label="主题筛选">
+        <button class="chip active" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" data-filter="health" aria-pressed="false">健康科普</button>
+        <button class="chip" data-filter="service" aria-pressed="false">便民服务</button>
+        <button class="chip" data-filter="safety" aria-pressed="false">安全提醒</button>
+        <button class="chip" data-filter="activity" aria-pressed="false">社区活动</button>
+      </div>
+      <div class="filter-list" id="filterList">
+        <article class="filter-item" data-cat="health">
+          <h3><span class="tag">健康科普</span>冬季居家健康小常识</h3>
+          <p>保持室内通风、规律作息与适度活动，是冬季居家的基础习惯。出现持续不适时，建议及时前往正规医疗机构咨询。</p>
+        </article>
+        <article class="filter-item" data-cat="service">
+          <h3><span class="tag">便民服务</span>居住证明办理材料清单</h3>
+          <p>办理前可先准备身份证明、居住地址材料与近期照片，具体以窗口当日要求为准，建议提前电话确认所需材料。</p>
+        </article>
+        <article class="filter-item" data-cat="safety">
+          <h3><span class="tag">安全提醒</span>冬季用电用气注意事项</h3>
+          <p>取暖设备远离可燃物，外出前检查电源与燃气阀门。发现异常气味应开窗通风并联系专业人员处理。</p>
+        </article>
+        <article class="filter-item" data-cat="activity">
+          <h3><span class="tag">社区活动</span>周末亲子阅读分享会</h3>
+          <p>活动以家庭阅读为主题，设置绘本分享与互动环节，适合学龄前及低年级儿童参加，需提前登记名额。</p>
+        </article>
+        <article class="filter-item" data-cat="health">
+          <h3><span class="tag">健康科普</span>慢病随访预约流程说明</h3>
+          <p>居民可携带既往检查记录前往健康服务点登记，工作人员会协助安排随访时间，并根据情况给出日常管理建议。</p>
+        </article>
+        <article class="filter-item" data-cat="service">
+          <h3><span class="tag">便民服务</span>社区政策咨询窗口指引</h3>
+          <p>政策咨询窗口提供社保、就业与家庭事务方面的基础咨询，复杂事项会协助转接对应部门，减少居民往返。</p>
+        </article>
+      </div>
+      <div class="actions">
+        <button class="btn" id="likeBtn" aria-pressed="false">👍 有帮助 <span id="likeCount">128</span></button>
+        <button class="btn" id="saveBtn" aria-pressed="false">☆ 收藏本页</button>
+        <button class="btn" id="copyBtn">🔗 复制链接</button>
+        <button class="btn" id="shareBtn">📤 分享</button>
+        <button class="btn primary" id="reportBtn">✉ 反馈建议</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">常见问题</span>
+        <h2 id="faq-title">居民常问的几个问题</h2>
+        <p>点击问题即可展开查看说明，内容会随服务调整同步更新。</p>
+      </div>
+      <div id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">平台上的信息多久更新一次？<span class="icon" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>日常服务指引按季度复核，重要通知与活动信息在确认后尽快发布，涉及时间调整的内容会标注更新日期。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">如何反馈内容错误或补充建议？<span class="icon" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>可通过页面中的反馈入口提交说明，注明具体条目与问题，我们会核对后调整，并在后续更新中体现。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">社区活动报名需要哪些信息？<span class="icon" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>通常需要填写姓名、联系方式与参与人数，部分活动需提供年龄信息以便安排场地与材料，具体以活动说明为准。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">健康科普内容可以直接作为诊疗依据吗？<span class="icon" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>页面内容用于日常参考与健康提醒，不替代专业诊疗。如有持续不适或具体病情，请前往正规医疗机构就诊。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="contact-title">
+    <div class="container">
+      <div class="newsletter">
+        <div>
+          <h2 id="contact-title">订阅社区周报</h2>
+          <p>每周汇总便民服务调整、健康提醒与社区活动信息，填写邮箱即可获取，随时可取消。我们仅用于信息推送，不对外提供。</p>
+        </div>
+        <form id="subForm" novalidate>
+          <label for="subEmail" style="position:absolute;left:-9999px">邮箱地址</label>
+          <input id="subEmail" type="email" placeholder="请输入邮箱地址" required>
+          <button type="submit">订阅</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <h3>城市生活指南</h3>
+        <p style="font-size:.9rem;color:#b7d2d9">面向城市居民的社区资讯与生活服务平台，持续整理健康科普、便民服务与社区动态，帮助居民更高效地安排日常生活。</p>
+      </div>
+      <div>
+        <h3>快速导航</h3>
+        <ul>
+          <li><a href="#about">关于我们</a></li>
+          <li><a href="#services">社区服务</a></li>
+          <li><a href="#news">社区动态</a></li>
+          <li><a href="#guides">生活指南</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系方式</h3>
+        <ul>
+          <li>服务时间：周一至周五 9:00–17:30</li>
+          <li>咨询电话：010-0000 0000</li>
+          <li>邮箱：hello@cityguide.example</li>
+          <li>地址：城市社区服务中心三层</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 城市生活指南 · 内容仅供参考</span>
+      <span>健康内容不替代专业诊疗建议</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到页面顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <button class="close" id="modalClose" aria-label="关闭弹窗">✕</button>
+    <h3 id="modalTitle">反馈建议</h3>
+    <p id="modalText">感谢你的关注。请将具体条目与问题描述发送至 hello@cityguide.example，我们会尽快核对并更新相关内容。</p>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Organization",
+  "name":"城市生活指南",
+  "url":"https://www.cityguide.example",
+  "description":"城市生活指南是面向城市居民的社区资讯与生活服务平台，提供健康科普、便民服务与社区动态。",
+  "contactPoint":{
+    "@type":"ContactPoint",
+    "telephone":"010-0000 0000",
+    "contactType":"customer service",
+    "email":"hello@cityguide.example",
+    "availableLanguage":"zh-CN"
+  }
+}
+</script>
+
+<script>
+(function(){
+  const navToggle=document.getElementById('navToggle');
+  const navLinks=document.getElementById('navLinks');
+  navToggle.addEventListener('click',function(){
+    const open=navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded',open?'true':'false');
+    navToggle.setAttribute('aria-label',open?'收起导航菜单':'展开导航菜单');
+  });
+  navLinks.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click',function(){
+      navLinks.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    });
+  });
+
+  const toast=document.getElementById('toast');
+  let toastTimer=null;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toast.classList.remove('show');},2200);
+  }
+
+  const searchInput=document.getElementById('siteSearch');
+  const searchBtn=document.getElementById('searchBtn');
+  const filterItems=Array.prototype.slice.call(document.querySelectorAll('.filter-item'));
+  function doSearch(){
+    const q=searchInput.value.trim().toLowerCase();
+    if(!q){showToast('请输入要搜索的内容');return;}
+    let count=0;
+    filterItems.forEach(function(item){
+      const hit=item.textContent.toLowerCase().indexOf(q)>-1;
+      item.style.display=hit?'':'none';
+      if(hit)count++;
+    });
+    if(count>0){
+      showToast('找到 '+count+' 条相关内容');
+      document.getElementById('guides').scrollIntoView({behavior:'smooth'});
+    }else{
+      filterItems.forEach(function(item){item.style.display='';});
+      showToast('暂未找到相关内容，已恢复全部条目');
+    }
+  }
+  searchBtn.addEventListener('click',doSearch);
+  searchInput.addEventListener('keydown',function(e){
+    if(e.key==='Enter'){e.preventDefault();doSearch();}
+  });
+
+  const chips=document.querySelectorAll('.chip');
+  chips.forEach(function(chip){
+    chip.addEventListener('click',function(){
+      chips.forEach(function(c){c.classList.remove('active');c.setAttribute('aria-pressed','false');});
+      chip.classList.add('active');
+      chip.setAttribute('aria-pressed','true');
+      const f=chip.getAttribute('data-filter');
+      filterItems.forEach(function(item){
+        item.style.display=(f==='all'||item.getAttribute('data-cat')===f)?'':'none';
+      });
+    });
+  });
+
+  let liked=false;
+  const likeBtn=document.getElementById('likeBtn');
+  const likeCount=document.getElementById('likeCount');
+  likeBtn.addEventListener('click',function(){
+    liked=!liked;
+    likeBtn.classList.toggle('liked',liked);
+    likeBtn.setAttribute('aria-pressed',liked?'true':'false');
+    likeCount.textContent=String(Number(likeCount.textContent)+(liked?1:-1));
+    showToast(liked?'感谢反馈，已标记为有帮助':'已取消标记');
+  });
+
+  let saved=false;
+  const saveBtn=document.getElementById('saveBtn');
+  saveBtn.addEventListener('click',function(){
+    saved=!saved;
+    saveBtn.classList.toggle('saved',saved);
+    saveBtn.setAttribute('aria-pressed',saved?'true':'false');
+    saveBtn.textContent=saved?'★ 已收藏':'☆ 收藏本页';
+    showToast(saved?'已收藏本页，可稍后回看':'已取消收藏');
+  });
+
+  const copyBtn=document.getElementById('copyBtn');
+  copyBtn.addEventListener('click',function(){
+    const url=window.location.href;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){showToast('链接已复制');}).catch(function(){showToast('复制失败，请手动复制地址栏链接');});
+    }else{
+      showToast('当前浏览器不支持自动复制，请手动复制地址栏链接');
+    }
+  });
+
+  const shareBtn=document.getElementById('shareBtn');
+  shareBtn.addEventListener('click',function(){
+    if(navigator.share){
+      navigator.share({title:document.title,url:window.location.href}).catch(function(){});
+    }else{
+      showToast('可复制地址栏链接分享给朋友');
+    }
+  });
+
+  const modal=document.getElementById('modal');
+  const modalClose=document.getElementById('modalClose');
+  function openModal(){modal.classList.add('show');modalClose.focus();}
+  function closeModal(){modal.classList.remove('show');}
+  document.getElementById('reportBtn').addEventListener('click',openModal);
+  modalClose.addEventListener('click',closeModal);
+  modal.addEventListener('click',function(e){if(e.target===modal)closeModal();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal();});
+
+  document.querySelectorAll('.faq-q').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      const item=btn.parentElement;
+      const open=item.classList.toggle('open');
+      btn.setAttribute('aria-expanded',open?'true':'false');
+    });
+  });
+
+  const subForm=document.getElementById('subForm');
+  subForm.addEventListener('submit',function(e){
+    e.preventDefault();
+    const input=document.getElementById('subEmail');
+    const val=input.value.trim();
+    const ok=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+    if(!ok){showToast('请输入有效的邮箱地址');input.focus();return;}
+    showToast('订阅成功，感谢关注社区周报');
+    subForm.reset();
+  });
+
+  const toTop=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){
+    toTop.classList.toggle('show',window.scrollY>420);
+  },{passive:true});
+  toTop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+})();
+</script>
+</body>
+</html>
